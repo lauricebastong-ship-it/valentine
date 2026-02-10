@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    #comment {
+      margin: 15px 0;
+      font-size: 18px;
+      color: #e63946;
+      min-height: 24px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="container">
+    <h1>Will you be my valentine? 💘</h1>
+    <div id="comment"></div>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const comment = document.getElementById("comment");
+      const container = document.getElementById("container");
+
+      let yesSize = 1;
+
+      const comments = [
+        "are you sure?",
+        "baby u sure",
+        "babyyyyyy",
+        "just say yes baby",
+        "baby pleaseeee"
+      ];
+
+      let commentIndex = 0;
+
+      noBtn.onclick = function () {
+        yesSize += 0.2;
+        yesBtn.style.transform = "scale(" + yesSize + ")";
+        comment.textContent = comments[commentIndex];
+        commentIndex = (commentIndex + 1) % comments.length;
+      };
+
+      yesBtn.onclick = function () {
+        container.innerHTML = "<h1>i love u sm sweetheart 💖</h1>";
+      };
+    });
+  </script>
+
+</body>
+</html>
